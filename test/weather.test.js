@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const W = require('../weather.js');
-const fixtures = require('./fixtures.js');
+const fixtures = require('../fixtures/open-meteo.js');
 
 const root = path.join(__dirname, '..');
 const place = W.cleanPlace(fixtures.waco.results[0]);

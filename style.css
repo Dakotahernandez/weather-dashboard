@@ -274,6 +274,7 @@ button.quiet {
 
 /* Next 24 hours */
 .hours-scroll {
+    position: relative; /* holds the visually hidden text inside */
     overflow-x: auto;
     background: var(--card);
     border-radius: 5px;

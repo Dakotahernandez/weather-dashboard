@@ -1,4 +1,4 @@
-// Drives the real page in Chrome, with Open-Meteo answered from test/fixtures.js.
+// Drives the real page in Chrome, with Open-Meteo answered from fixtures/open-meteo.js.
 // Needs playwright-core and an installed Chrome:
 //   npm install --no-save playwright-core@1.63.0
 //   node browser/check-page.js [folder for screenshots]
@@ -10,7 +10,7 @@ const http = require('node:http');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
-const fixtures = require('../test/fixtures.js');
+const fixtures = require('../fixtures/open-meteo.js');
 
 const root = path.join(__dirname, '..');
 const shots = process.argv[2];
