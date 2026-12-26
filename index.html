@@ -3,21 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Current weather, the next 24 hours and a 5-day forecast for any city.">
     <title>Weather Dashboard</title>
+    <link rel="icon" href="icons/sunny.png">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h2>Weather Dashboard</h2>
-        <input type="text" id="city-input" placeholder="Enter city name" />
-        <button onclick="getWeather()">Search</button>
-        <div class="weather-info" id="weather-info">
-            <!-- Weather details will be displayed here -->
+    <main class="container">
+        <header class="top">
+            <h1>Weather Dashboard</h1>
+            <div class="switches">
+                <button type="button" id="unit-toggle"></button>
+                <button type="button" id="theme-toggle"></button>
+            </div>
+        </header>
+
+        <form id="search-form" class="search" role="search">
+            <label for="city-input">City</label>
+            <div class="search-row">
+                <div class="combo">
+                    <input type="text" id="city-input" placeholder="Enter city name" maxlength="100"
+                        autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search"
+                        role="combobox" aria-expanded="false" aria-controls="suggestions" aria-autocomplete="list">
+                    <ul id="suggestions" role="listbox" aria-label="Matching places" hidden></ul>
+                </div>
+                <button type="submit" class="primary">Search</button>
+                <button type="button" id="locate">Use my location</button>
+            </div>
+        </form>
+
+        <nav id="recent" class="recent" aria-label="Recent cities" hidden>
+            <ul id="recent-list"></ul>
+            <button type="button" id="recent-clear" class="quiet">Clear</button>
+        </nav>
+
+        <p id="status" class="status" role="status"></p>
+        <div id="error" class="error" role="alert" hidden>
+            <p id="error-text"></p>
+            <button type="button" id="retry">Try again</button>
         </div>
-        <div class="forecast" id="forecast">
-            <!-- Forecast details will be displayed here -->
+
+        <div id="results" hidden>
+            <section class="weather-info" id="weather-info" aria-labelledby="place-name"></section>
+            <section aria-labelledby="hours-title">
+                <h2 id="hours-title">Next 24 hours <small>with chance of rain or snow</small></h2>
+                <div class="hours-scroll" tabindex="0" role="region" aria-labelledby="hours-title">
+                    <ol class="hours" id="hours"></ol>
+                </div>
+            </section>
+            <section aria-labelledby="forecast-title">
+                <h2 id="forecast-title">5-day forecast</h2>
+                <ol class="forecast" id="forecast"></ol>
+            </section>
         </div>
-    </div>
+
+        <noscript><p class="error">This page needs JavaScript to look up the weather.</p></noscript>
+
+        <footer>
+            <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+            (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, rounded and converted here).
+            City search uses <a href="https://www.geonames.org/">GeoNames</a>.
+            What you search for goes to Open-Meteo. Recent cities stay in this browser.
+        </footer>
+    </main>
+    <script src="weather.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
