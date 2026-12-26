@@ -86,6 +86,7 @@ async function main() {
             assert.equal(await page.locator('#hours li').count(), 24);
             assert.equal(await page.locator('#forecast li').count(), 5);
             assert.match(await text(page, '#forecast li:nth-child(2)'), /Thu, Dec 31[\s\S]*66°[\s\S]*49°[\s\S]*80% rain/);
+            assert.match(await text(page, '#forecast li:nth-child(4)'), /60% snow/);
             assert.ok(await page.evaluate(() => [...document.images].every((img) => img.complete && img.naturalWidth > 0)), 'icons load');
             await shot(page, `${name === 'Pages subpath' ? 'desktop' : 'disk'}-light`);
 

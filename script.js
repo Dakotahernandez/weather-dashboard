@@ -239,7 +239,7 @@
             el('span', { class: 'when', text: i === 0 ? 'Now' : W.formatHour(hour.time) }),
             icon(hour.code, hour.isDay, 36),
             el('span', { class: 'temp', text: temp(hour.temp) }),
-            rain(hour.rain))));
+            rain(hour.rain, hour.code))));
 
         $('forecast').replaceChildren(...days.map((day) => el('li', { class: 'forecast-day' },
             el('h3', { text: W.formatDay(day.date, today) }),
@@ -250,15 +250,17 @@
                 el('span', { class: 'temp', text: temp(day.high) }),
                 el('span', { class: 'sr-only', text: ', low ' }),
                 el('span', { class: 'low', text: temp(day.low) })),
-            rain(day.rain))));
+            rain(day.rain, day.code))));
 
         $('results').hidden = false;
     }
 
-    function rain(value) {
+    // The service gives one chance for rain and snow together, so the word follows the weather code.
+    function rain(value, code) {
+        const word = W.describe(code).icon.includes('snow') ? ' snow' : ' rain';
         return el('span', { class: 'rain' },
             el('span', { text: W.formatPercent(value) }),
-            el('span', { class: 'rain-word', text: ' rain' }));
+            el('span', { class: 'rain-word', text: word }));
     }
 
     // ---- Recent cities ----

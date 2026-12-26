@@ -7,8 +7,8 @@ Current weather, the next 24 hours and a 5-day forecast for any city. It is a pl
 ## What it does
 - **City search** with suggestions. Places that share a name are listed with their region and country, so you can pick the right one.
 - **Current conditions**: temperature, feels like, wind and humidity, with the local time of the place.
-- **Next 24 hours**, hour by hour, with the chance of rain.
-- **5-day forecast** with the high, the low and the chance of rain for each day.
+- **Next 24 hours**, hour by hour, with the chance of rain or snow.
+- **5-day forecast** with the high, the low and the chance of rain or snow for each day.
 - **°F and °C**. The page starts in °F and remembers your choice. Wind follows it, in mph or km/h.
 - **Use my location**, only when you press the button. Coordinates are rounded to about a kilometre and are not saved.
 - **Recent cities**, kept in your browser. The last one loads when you come back.
