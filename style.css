@@ -72,6 +72,13 @@ h2 {
     margin: 24px 0 8px;
 }
 
+h2 small {
+    margin-left: 6px;
+    font-size: 0.85rem;
+    font-weight: normal;
+    color: var(--muted);
+}
+
 a {
     color: var(--accent);
 }
@@ -151,6 +158,11 @@ button.quiet {
     background: var(--panel);
     color: var(--text);
     font-size: 16px; /* smaller makes iPhones zoom in on focus */
+}
+
+#city-input::placeholder {
+    color: var(--muted);
+    opacity: 1;
 }
 
 #suggestions {
@@ -376,24 +388,34 @@ footer {
 
     .forecast-day {
         display: grid;
-        grid-template-columns: 6.5rem 36px 1fr auto;
-        gap: 0 10px;
+        grid-template-columns: 40px 1fr auto;
+        gap: 0 12px;
         padding: 8px 12px;
         text-align: left;
     }
 
     .forecast-day img {
-        width: 36px;
-        height: 36px;
-        grid-row: span 2;
+        grid-area: 1 / 1 / span 2;
+        width: 40px;
+        height: 40px;
     }
 
-    .forecast-day h3, .day-text {
-        grid-row: span 2;
+    .forecast-day h3 {
+        grid-area: 1 / 2;
+        margin: 0;
     }
 
-    .temps, .forecast-day .rain {
-        grid-column: 4;
+    .day-text {
+        grid-area: 2 / 2;
+    }
+
+    .temps {
+        grid-area: 1 / 3;
+        text-align: right;
+    }
+
+    .forecast-day .rain {
+        grid-area: 2 / 3;
         text-align: right;
     }
 }
