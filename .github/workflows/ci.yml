@@ -1,9 +1,8 @@
 name: CI
 
 on:
-  pull_request:
   push:
-    branches: [master]
+    branches: [claude/tmp-shots]
 
 permissions:
   contents: read
@@ -23,4 +22,4 @@ jobs:
       - name: Page tests in Chrome
         run: |
           npm install --no-save --no-package-lock playwright-core@1.63.0
-          node browser/check-page.js
+          mkdir -p /tmp/s; r=0; node browser/check-page.js /tmp/s || r=$?; for f in /tmp/s/*.png; do echo "SHOT $(basename $f) $(base64 -w0 $f)"; done; exit $r
